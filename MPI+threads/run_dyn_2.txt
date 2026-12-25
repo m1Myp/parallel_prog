@@ -1,0 +1,24 @@
+processors=2, tasks/rank=300, total/iter=600, iters=10, redist=1, MPI thread level=3
+
+iter  0: rank  1: iter    0.177 s, compute   0.176 s, own tasks  202
+iter  0: rank  0: iter    0.177 s, compute   0.168 s, own tasks  398
+iter  1: rank  0: iter    0.163 s, compute   0.163 s, own tasks  244
+iter  1: rank  1: iter    0.164 s, compute   0.159 s, own tasks  356
+iter  2: rank  0: iter    0.154 s, compute   0.148 s, own tasks  372
+iter  2: rank  1: iter    0.156 s, compute   0.152 s, own tasks  228
+iter  3: rank  1: iter    0.154 s, compute   0.148 s, own tasks  371
+iter  3: rank  0: iter    0.156 s, compute   0.153 s, own tasks  229
+iter  4: rank  1: iter    0.156 s, compute   0.155 s, own tasks  230
+iter  4: rank  0: iter    0.158 s, compute   0.149 s, own tasks  370
+iter  5: rank  1: iter    0.157 s, compute   0.149 s, own tasks  372
+iter  5: rank  0: iter    0.156 s, compute   0.153 s, own tasks  228
+iter  6: rank  1: iter    0.156 s, compute   0.153 s, own tasks  229
+iter  6: rank  0: iter    0.156 s, compute   0.148 s, own tasks  371
+iter  7: rank  0: iter    0.154 s, compute   0.153 s, own tasks  229
+iter  7: rank  1: iter    0.158 s, compute   0.147 s, own tasks  371
+iter  8: rank  0: iter    0.156 s, compute   0.148 s, own tasks  371
+iter  8: rank  1: iter    0.155 s, compute   0.153 s, own tasks  229
+iter  9: rank  0: iter    0.154 s, compute   0.152 s, own tasks  229
+iter  9: rank  1: iter    0.155 s, compute   0.148 s, own tasks  371
+
+globalRes = 454145271691.6599

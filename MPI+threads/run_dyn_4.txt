@@ -1,0 +1,44 @@
+processors=4, tasks/rank=300, total/iter=1200, iters=10, redist=1, MPI thread level=3
+
+iter  0: rank  2: iter    0.307 s, compute   0.298 s, own tasks  252
+iter  0: rank  0: iter    0.307 s, compute   0.285 s, own tasks  448
+iter  0: rank  1: iter    0.308 s, compute   0.292 s, own tasks  306
+iter  0: rank  3: iter    0.309 s, compute   0.304 s, own tasks  194
+iter  1: rank  2: iter    0.220 s, compute   0.211 s, own tasks  275
+iter  1: rank  0: iter    0.220 s, compute   0.216 s, own tasks  304
+iter  1: rank  3: iter    0.220 s, compute   0.215 s, own tasks  204
+iter  1: rank  1: iter    0.220 s, compute   0.204 s, own tasks  417
+iter  2: rank  2: iter    0.222 s, compute   0.203 s, own tasks  417
+iter  2: rank  1: iter    0.220 s, compute   0.216 s, own tasks  304
+iter  2: rank  0: iter    0.223 s, compute   0.217 s, own tasks  205
+iter  2: rank  3: iter    0.222 s, compute   0.209 s, own tasks  274
+iter  3: rank  2: iter    0.274 s, compute   0.264 s, own tasks  338
+iter  3: rank  1: iter    0.275 s, compute   0.270 s, own tasks  256
+iter  3: rank  0: iter    0.273 s, compute   0.269 s, own tasks  195
+iter  3: rank  3: iter    0.275 s, compute   0.258 s, own tasks  411
+iter  4: rank  0: iter    0.282 s, compute   0.257 s, own tasks  456
+iter  4: rank  2: iter    0.282 s, compute   0.266 s, own tasks  239
+iter  4: rank  3: iter    0.280 s, compute   0.274 s, own tasks  195
+iter  4: rank  1: iter    0.284 s, compute   0.261 s, own tasks  310
+iter  5: rank  1: iter    0.219 s, compute   0.206 s, own tasks  419
+iter  5: rank  0: iter    0.221 s, compute   0.217 s, own tasks  305
+iter  5: rank  3: iter    0.222 s, compute   0.215 s, own tasks  201
+iter  5: rank  2: iter    0.223 s, compute   0.211 s, own tasks  275
+iter  6: rank  0: iter    0.225 s, compute   0.216 s, own tasks  205
+iter  6: rank  2: iter    0.223 s, compute   0.205 s, own tasks  418
+iter  6: rank  3: iter    0.224 s, compute   0.210 s, own tasks  273
+iter  6: rank  1: iter    0.227 s, compute   0.215 s, own tasks  304
+iter  7: rank  1: iter    0.275 s, compute   0.270 s, own tasks  255
+iter  7: rank  0: iter    0.277 s, compute   0.269 s, own tasks  193
+iter  7: rank  2: iter    0.277 s, compute   0.263 s, own tasks  340
+iter  7: rank  3: iter    0.278 s, compute   0.261 s, own tasks  412
+iter  8: rank  0: iter    0.281 s, compute   0.258 s, own tasks  453
+iter  8: rank  3: iter    0.280 s, compute   0.277 s, own tasks  197
+iter  8: rank  2: iter    0.283 s, compute   0.269 s, own tasks  239
+iter  8: rank  1: iter    0.283 s, compute   0.262 s, own tasks  311
+iter  9: rank  1: iter    0.222 s, compute   0.207 s, own tasks  419
+iter  9: rank  0: iter    0.225 s, compute   0.214 s, own tasks  303
+iter  9: rank  2: iter    0.223 s, compute   0.210 s, own tasks  275
+iter  9: rank  3: iter    0.225 s, compute   0.215 s, own tasks  203
+
+globalRes = 1712796559810.8105

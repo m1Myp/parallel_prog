@@ -1,0 +1,23 @@
+=== lab3_v1.clog2 ===
+процессов: 16
+
+стадия                 сумма, с макс на ранг, с  записей
+Setup / grid             0.0130         0.0008       16
+Generate A, B            0.0295         0.0295        1
+Distribute A             0.7230         0.0497       16
+Distribute B             0.3017         0.0261       16
+Compute C_block         20.5296         1.3206       16
+Gather C                 1.6289         0.2296       16
+Check / report           0.0032         0.0032        1
+MPI_Cart_create          0.0102         0.0006       16
+MPI_Comm_split_type       0.0023         0.0001       32
+MPI_Scatter              0.1725         0.0426        8
+MPI_Bcast                0.1048         0.0428       12
+MPI_Gatherv              0.5940         0.1338        8
+MPI_Comm_free            0.0011         0.0001       48
+
+примечание: MPI-состояния (Bcast/Gatherv) -mpilog логирует внутренние
+вызовы, поэтому записей может быть больше, чем вызовов из кода
+(реально: 8 Scatter, 8 Bcast, 5 Gatherv для сетки 4x4)
+
+стена времени на ранг: min=1.382 s, avg=1.484 s, max=1.621 s

@@ -1,0 +1,432 @@
+СТАРТ: Пт 13 ноя 2026 17:44:04 +07
+==============================================
+== ВАРИАНТ V1 (KERNEL=1): сборка ==
+==============================================
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+rm -f .mode-normal .mode-profile
+touch .mode-normal
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 -MMD -MP -c lab3.c -o lab3.o
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 lab3.o -o lab3 -lm
+
+==============================================
+== V1: исследование, np 1..16, n1=5000 n2=500 n3=5000 ==
+==============================================
+-----------------------------------
+исследование 1: число ядер 1..16
+-----------------------------------
+== np: np=1 сетка=1x1 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=17.895 s
+   запуск 2: time=17.761 s
+   лучшее: 17.761 s -> results/study_v1.csv
+== np: np=2 сетка=2x1 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=9.664 s
+   запуск 2: time=9.710 s
+   лучшее: 9.664 s -> results/study_v1.csv
+== np: np=4 сетка=2x2 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=4.583 s
+   запуск 2: time=4.582 s
+   лучшее: 4.582 s -> results/study_v1.csv
+== np: np=8 сетка=4x2 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=2.654 s
+   запуск 2: time=2.608 s
+   лучшее: 2.608 s -> results/study_v1.csv
+== np: np=16 сетка=4x4 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=1.366 s
+   запуск 2: time=1.359 s
+   лучшее: 1.359 s -> results/study_v1.csv
+исследование 2 (форма решетки) пропущено (GRIDS=0)
+
+Готово: results/study_v1.csv
+Автографики: python3 plot_results.py results/study_v1.csv <каталог>
+
+==============================================
+== V1: автографики -> plots_v1/ ==
+==============================================
+Умножение матриц A(5000x500) x B(500x5000), C 5000x5000, flops=2.500e+10
+время на 1 ядре: 17.761 s
+
+np     time, s  speedup    efficiency
+1      17.761   1.00       1.000     
+2      9.710    1.83       0.915     
+4      4.582    3.88       0.969     
+8      2.608    6.81       0.851     
+16     1.359    13.07      0.817     
+
+графики сохранены в plots_v1:
+  plots_v1/time_vs_np.png
+  plots_v1/speedup_vs_np.png
+  plots_v1/efficiency_vs_np.png
+
+==============================================
+== V1: профилировщик MPE2, 16 ядер (4x4) -> prof/lab3_v1.clog2 ==
+==============================================
+make clean
+make[1]: Entering directory '/mnt/sda1/timur/lab3'
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+make[1]: Leaving directory '/mnt/sda1/timur/lab3'
+make all CC="/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog" CFLAGS="-Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 -DPROFILE" BUILD_MODE=profile
+make[1]: Entering directory '/mnt/sda1/timur/lab3'
+rm -f .mode-normal .mode-profile
+touch .mode-profile
+/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 -DPROFILE -MMD -MP -c lab3.c -o lab3.o
+/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 -DPROFILE lab3.o -o lab3 -lm
+make[1]: Leaving directory '/mnt/sda1/timur/lab3'
+
+==============================================
+== V1: обратно к обычной сборке ==
+==============================================
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+rm -f .mode-normal .mode-profile
+touch .mode-normal
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 -MMD -MP -c lab3.c -o lab3.o
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=1 lab3.o -o lab3 -lm
+
+==============================================
+== V1: валидирующий тесткейс 4x4 (mpirun -np 4 ./lab3 -t) ==
+==============================================
+lab3: ядро: V1: нативный базовый (без блочности, скаляр)
+lab3: A 4x4, B 4x4, C 4x4; сетка 2x2, np=4; полоса A 2x4, полоса B 4x2
+lab3: время=0.001 s (от старта до сборки C), check maxRel=0.000e+00 OK, GFLOPS(на np ядер)=0.0
+RESULT n1=4 n2=4 n3=4 p1=2 p2=2 np=4 flops=128 time=0.001 check=0.000e+00
+
+=== Валидирующий тесткейс 4x4 (нерандомный), ядро: V1: нативный базовый (без блочности, скаляр) ===
+Сетка 2x2, np=4: каждый процесс считает свою подматрицу C.
+A (4x4):
+      1      2      3      4
+      5      6      7      8
+      9     10     11     12
+     13     14     15     16
+
+B (4x4):
+     16     15     14     13
+     12     11     10      9
+      8      7      6      5
+      4      3      2      1
+
+C = A x B (итог, собран на ранге 0) (4x4):
+     80     70     60     50
+    240    214    188    162
+    400    358    316    274
+    560    502    444    386
+
+Разбор C[0][0] (скалярное произведение 0-й строки A на 0-й столбец B):
+  C[0][0] =  A[0][0]*B[0][0] +  A[0][1]*B[1][0] +  A[0][2]*B[2][0] +  A[0][3]*B[3][0]
+          =  1*16 +  2*12 +  3*8 +  4*4
+          =  16 +  24 +  24 +  16
+          = 80
+
+Сравнение параллельного результата с последовательным пересчетом (все 16 элемента C):
+      i  j    C_par   C_ser  совпало
+      0  0      80      80    да
+      0  1      70      70    да
+      0  2      60      60    да
+      0  3      50      50    да
+      1  0     240     240    да
+      1  1     214     214    да
+      1  2     188     188    да
+      1  3     162     162    да
+      2  0     400     400    да
+      2  1     358     358    да
+      2  2     316     316    да
+      2  3     274     274    да
+      3  0     560     560    да
+      3  1     502     502    да
+      3  2     444     444    да
+      3  3     386     386    да
+  Все элементы C совпали: да
+
+
+== V1: готово. Артефакты: results/study_v1.csv, plots_v1/, prof/lab3_v1.clog2, results/demo_v1.txt ==
+
+==============================================
+== ВАРИАНТ V2 (KERNEL=2): сборка ==
+==============================================
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+rm -f .mode-normal .mode-profile
+touch .mode-normal
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 -MMD -MP -c lab3.c -o lab3.o
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 lab3.o -o lab3 -lm
+
+==============================================
+== V2: исследование, np 1..16, n1=5000 n2=500 n3=5000 ==
+==============================================
+-----------------------------------
+исследование 1: число ядер 1..16
+-----------------------------------
+== np: np=1 сетка=1x1 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=9.124 s
+   запуск 2: time=9.069 s
+   лучшее: 9.069 s -> results/study_v2.csv
+== np: np=2 сетка=2x1 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=4.676 s
+   запуск 2: time=4.679 s
+   лучшее: 4.676 s -> results/study_v2.csv
+== np: np=4 сетка=2x2 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=2.343 s
+   запуск 2: time=2.364 s
+   лучшее: 2.343 s -> results/study_v2.csv
+== np: np=8 сетка=4x2 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=1.276 s
+   запуск 2: time=1.295 s
+   лучшее: 1.276 s -> results/study_v2.csv
+== np: np=16 сетка=4x4 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=0.694 s
+   запуск 2: time=0.671 s
+   лучшее: 0.671 s -> results/study_v2.csv
+исследование 2 (форма решетки) пропущено (GRIDS=0)
+
+Готово: results/study_v2.csv
+Автографики: python3 plot_results.py results/study_v2.csv <каталог>
+
+==============================================
+== V2: автографики -> plots_v2/ ==
+==============================================
+Умножение матриц A(5000x500) x B(500x5000), C 5000x5000, flops=2.500e+10
+время на 1 ядре: 9.069 s
+
+np     time, s  speedup    efficiency
+1      9.069    1.00       1.000     
+2      4.679    1.94       0.969     
+4      2.364    3.84       0.959     
+8      1.295    7.00       0.875     
+16     0.671    13.52      0.845     
+
+графики сохранены в plots_v2:
+  plots_v2/time_vs_np.png
+  plots_v2/speedup_vs_np.png
+  plots_v2/efficiency_vs_np.png
+
+==============================================
+== V2: профилировщик MPE2, 16 ядер (4x4) -> prof/lab3_v2.clog2 ==
+==============================================
+make clean
+make[1]: Entering directory '/mnt/sda1/timur/lab3'
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+make[1]: Leaving directory '/mnt/sda1/timur/lab3'
+make all CC="/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog" CFLAGS="-Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 -DPROFILE" BUILD_MODE=profile
+make[1]: Entering directory '/mnt/sda1/timur/lab3'
+rm -f .mode-normal .mode-profile
+touch .mode-profile
+/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 -DPROFILE -MMD -MP -c lab3.c -o lab3.o
+/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 -DPROFILE lab3.o -o lab3 -lm
+make[1]: Leaving directory '/mnt/sda1/timur/lab3'
+
+==============================================
+== V2: обратно к обычной сборке ==
+==============================================
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+rm -f .mode-normal .mode-profile
+touch .mode-normal
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 -MMD -MP -c lab3.c -o lab3.o
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=2 lab3.o -o lab3 -lm
+
+==============================================
+== V2: валидирующий тесткейс 4x4 (mpirun -np 4 ./lab3 -t) ==
+==============================================
+lab3: ядро: V2: + L2-кеш (плитка под L2, скаляр, двойной разворот)
+lab3: A 4x4, B 4x4, C 4x4; сетка 2x2, np=4; полоса A 2x4, полоса B 4x2
+lab3: время=0.001 s (от старта до сборки C), check maxRel=0.000e+00 OK, GFLOPS(на np ядер)=0.0
+RESULT n1=4 n2=4 n3=4 p1=2 p2=2 np=4 flops=128 time=0.001 check=0.000e+00
+
+=== Валидирующий тесткейс 4x4 (нерандомный), ядро: V2: + L2-кеш (плитка под L2, скаляр, двойной разворот) ===
+Сетка 2x2, np=4: каждый процесс считает свою подматрицу C.
+A (4x4):
+      1      2      3      4
+      5      6      7      8
+      9     10     11     12
+     13     14     15     16
+
+B (4x4):
+     16     15     14     13
+     12     11     10      9
+      8      7      6      5
+      4      3      2      1
+
+C = A x B (итог, собран на ранге 0) (4x4):
+     80     70     60     50
+    240    214    188    162
+    400    358    316    274
+    560    502    444    386
+
+Разбор C[0][0] (скалярное произведение 0-й строки A на 0-й столбец B):
+  C[0][0] =  A[0][0]*B[0][0] +  A[0][1]*B[1][0] +  A[0][2]*B[2][0] +  A[0][3]*B[3][0]
+          =  1*16 +  2*12 +  3*8 +  4*4
+          =  16 +  24 +  24 +  16
+          = 80
+
+Сравнение параллельного результата с последовательным пересчетом (все 16 элемента C):
+      i  j    C_par   C_ser  совпало
+      0  0      80      80    да
+      0  1      70      70    да
+      0  2      60      60    да
+      0  3      50      50    да
+      1  0     240     240    да
+      1  1     214     214    да
+      1  2     188     188    да
+      1  3     162     162    да
+      2  0     400     400    да
+      2  1     358     358    да
+      2  2     316     316    да
+      2  3     274     274    да
+      3  0     560     560    да
+      3  1     502     502    да
+      3  2     444     444    да
+      3  3     386     386    да
+  Все элементы C совпали: да
+
+
+== V2: готово. Артефакты: results/study_v2.csv, plots_v2/, prof/lab3_v2.clog2, results/demo_v2.txt ==
+
+==============================================
+== ВАРИАНТ V3 (KERNEL=3): сборка ==
+==============================================
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+rm -f .mode-normal .mode-profile
+touch .mode-normal
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 -MMD -MP -c lab3.c -o lab3.o
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 lab3.o -o lab3 -lm
+
+==============================================
+== V3: исследование, np 1..16, n1=5000 n2=500 n3=5000 ==
+==============================================
+-----------------------------------
+исследование 1: число ядер 1..16
+-----------------------------------
+== np: np=1 сетка=1x1 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=3.566 s
+   запуск 2: time=3.608 s
+   лучшее: 3.566 s -> results/study_v3.csv
+== np: np=2 сетка=2x1 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=1.930 s
+   запуск 2: time=1.927 s
+   лучшее: 1.927 s -> results/study_v3.csv
+== np: np=4 сетка=2x2 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=0.980 s
+   запуск 2: time=0.977 s
+   лучшее: 0.977 s -> results/study_v3.csv
+== np: np=8 сетка=4x2 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=0.574 s
+   запуск 2: time=0.575 s
+   лучшее: 0.574 s -> results/study_v3.csv
+== np: np=16 сетка=4x4 (n1=5000 n2=500 n3=5000) ==
+   запуск 1: time=0.338 s
+   запуск 2: time=0.328 s
+   лучшее: 0.328 s -> results/study_v3.csv
+исследование 2 (форма решетки) пропущено (GRIDS=0)
+
+Готово: results/study_v3.csv
+Автографики: python3 plot_results.py results/study_v3.csv <каталог>
+
+==============================================
+== V3: автографики -> plots_v3/ ==
+==============================================
+Умножение матриц A(5000x500) x B(500x5000), C 5000x5000, flops=2.500e+10
+время на 1 ядре: 3.608 s
+
+np     time, s  speedup    efficiency
+1      3.608    1.00       1.000     
+2      1.927    1.87       0.936     
+4      0.977    3.69       0.923     
+8      0.575    6.27       0.784     
+16     0.328    11.00      0.688     
+
+графики сохранены в plots_v3:
+  plots_v3/time_vs_np.png
+  plots_v3/speedup_vs_np.png
+  plots_v3/efficiency_vs_np.png
+
+==============================================
+== V3: профилировщик MPE2, 16 ядер (4x4) -> prof/lab3_v3.clog2 ==
+==============================================
+make clean
+make[1]: Entering directory '/mnt/sda1/timur/lab3'
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+make[1]: Leaving directory '/mnt/sda1/timur/lab3'
+make all CC="/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog" CFLAGS="-Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 -DPROFILE" BUILD_MODE=profile
+make[1]: Entering directory '/mnt/sda1/timur/lab3'
+rm -f .mode-normal .mode-profile
+touch .mode-profile
+/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 -DPROFILE -MMD -MP -c lab3.c -o lab3.o
+/home/user/mpe2/bin/mpecc -mpicc=mpicc -mpilog -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 -DPROFILE lab3.o -o lab3 -lm
+make[1]: Leaving directory '/mnt/sda1/timur/lab3'
+
+==============================================
+== V3: обратно к обычной сборке ==
+==============================================
+rm -f lab3.o lab3.d lab3 .mode-normal .mode-profile
+rm -f .mode-normal .mode-profile
+touch .mode-normal
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 -MMD -MP -c lab3.c -o lab3.o
+mpicc -Wall -Wextra -O2 -march=native -DLAB3_KERNEL=3 lab3.o -o lab3 -lm
+
+==============================================
+== V3: валидирующий тесткейс 4x4 (mpirun -np 4 ./lab3 -t) ==
+==============================================
+lab3: ядро: V3: + L2-кеш + AVX2 (блочность, FMA-регистры)
+lab3: A 4x4, B 4x4, C 4x4; сетка 2x2, np=4; полоса A 2x4, полоса B 4x2
+lab3: время=0.001 s (от старта до сборки C), check maxRel=0.000e+00 OK, GFLOPS(на np ядер)=0.0
+RESULT n1=4 n2=4 n3=4 p1=2 p2=2 np=4 flops=128 time=0.001 check=0.000e+00
+
+=== Валидирующий тесткейс 4x4 (нерандомный), ядро: V3: + L2-кеш + AVX2 (блочность, FMA-регистры) ===
+Сетка 2x2, np=4: каждый процесс считает свою подматрицу C.
+A (4x4):
+      1      2      3      4
+      5      6      7      8
+      9     10     11     12
+     13     14     15     16
+
+B (4x4):
+     16     15     14     13
+     12     11     10      9
+      8      7      6      5
+      4      3      2      1
+
+C = A x B (итог, собран на ранге 0) (4x4):
+     80     70     60     50
+    240    214    188    162
+    400    358    316    274
+    560    502    444    386
+
+Разбор C[0][0] (скалярное произведение 0-й строки A на 0-й столбец B):
+  C[0][0] =  A[0][0]*B[0][0] +  A[0][1]*B[1][0] +  A[0][2]*B[2][0] +  A[0][3]*B[3][0]
+          =  1*16 +  2*12 +  3*8 +  4*4
+          =  16 +  24 +  24 +  16
+          = 80
+
+Сравнение параллельного результата с последовательным пересчетом (все 16 элемента C):
+      i  j    C_par   C_ser  совпало
+      0  0      80      80    да
+      0  1      70      70    да
+      0  2      60      60    да
+      0  3      50      50    да
+      1  0     240     240    да
+      1  1     214     214    да
+      1  2     188     188    да
+      1  3     162     162    да
+      2  0     400     400    да
+      2  1     358     358    да
+      2  2     316     316    да
+      2  3     274     274    да
+      3  0     560     560    да
+      3  1     502     502    да
+      3  2     444     444    да
+      3  3     386     386    да
+  Все элементы C совпали: да
+
+
+== V3: готово. Артефакты: results/study_v3.csv, plots_v3/, prof/lab3_v3.clog2, results/demo_v3.txt ==
+
+КОНЕЦ: Пт 13 ноя 2026 17:46:43 +07
+
+=========================== СРАВНЕНИЕ ВАРИАНТОВ ===========================
+Размеры: A 5000x500, B 500x5000, C 5000x5000, flops=2.500e+10
+
+вариант                            t(1 ядр),с   t(16 яр),с    S(16)    E(16) GFLOPS(16 яр)
+------------------------------------------------------------------------------------------
+V1 нативный базовый (без блочности)     17.761        1.359    13.07    0.817         1.15
+V2 + L2-кеш (блочность 32x64)           9.069        0.671    13.52    0.845         2.33
+V3 + L2-кеш + AVX2 (FMA-регистры)       3.608        0 .328    11.00    0.688         4.76
+
+Выигрыш V2/V1 (блочность для L2):     x1.96 быстрее на 1 ядре
+Выигрыш V3/V2 (AVX2-регистры):        x2.51 быстрее на 1 ядре
+Итого V3/V1:                          x4.92 быстрее на 1 ядре
